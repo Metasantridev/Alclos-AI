@@ -5,15 +5,15 @@ AI chat lokal di HP (Termux) — model Qwen3.5 2B Q4_K_M, web UI bawaan llama.cp
 ## Pasang & jalanin (Termux)
 
 ```bash
-pkg install -y git
+pkg install -y git nodejs
 git clone https://github.com/Metasantridev/Alclos-AI.git
 cd Alclos-AI
-./start.sh
+npm start
 ```
 
 Pertama kali: otomatis install llama.cpp dan download model (~1.3 GB, bisa lanjut kalau putus). Setelah server siap, browser kebuka sendiri ke `http://127.0.0.1:8080`.
 
-Berikutnya cukup `./start.sh`. Stop dengan `Ctrl+C`.
+Berikutnya cukup `npm start` (atau `./start.sh`). Stop dengan `Ctrl+C`.
 
 ## Sekali tap dari homescreen
 
