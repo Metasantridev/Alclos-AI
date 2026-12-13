@@ -1,6 +1,6 @@
 # Alclos AI
 
-AI chat lokal di HP (Termux) — Qwen3.5 2B Q4_K_M + web UI bawaan llama.cpp. Offline setelah download pertama.
+Chat AI lokal (Termux/PC) dengan web UI. `npm start` langsung buka web; model dipilih dan diunduh dari UI, mulai dari yang paling kecil (~100 MB) sampai yang paling besar.
 
 ## Jalanin
 
@@ -11,19 +11,20 @@ cd Alclos-AI
 npm start
 ```
 
-`npm start` ngurus semuanya: install llama.cpp, download model (~1.3 GB, lanjut otomatis kalau putus), start server, lalu buka web UI di `http://127.0.0.1:8080`. Berikutnya cukup `npm start`. Stop dengan `Ctrl+C`.
+Browser terbuka otomatis ke `http://127.0.0.1:3000`. Di sana pilih model, tekan **Pasang & jalankan**. Mesin llama.cpp dipasang otomatis saat pertama kali dipakai. Model yang sudah terpasang dan terakhir dipakai dimuat otomatis di start berikutnya.
 
 ## Opsi (env var)
 
 ```bash
-CTX=1024 npm start                          # context lebih kecil kalau RAM mepet
-PORT=9000 npm start                         # ganti port
-EXTRA_ARGS="--reasoning off" npm start      # matikan mode thinking (kalau versi llama.cpp mendukung)
-MODEL_URL=<link .gguf> npm start            # ganti model
+PORT=4000 npm start       # port web UI
+CTX=1024 npm start        # context lebih kecil kalau RAM mepet
+THREADS=4 npm start       # jumlah thread
+EXTRA_ARGS="--reasoning off" npm start   # argumen tambahan llama-server
 ```
 
 ## Catatan
 
-- Model tidak disimpan di git; di-download ke `models/` saat start pertama.
-- Kalau `llama-server` error "unknown model architecture", paket llama-cpp di Termux belum support Qwen3.5 — build llama.cpp dari source.
+- Model disimpan di `models/` (tidak masuk git).
+- Bisa tambah model lain dari Hugging Face lewat form "Tambah model dari Hugging Face" di UI.
+- Kalau error "unknown model architecture": versi llama.cpp belum mendukung model itu, coba `pkg upgrade llama-cpp` atau pilih model lain.
 - Jangan swipe-close Termux saat dipakai, server ikut mati.
