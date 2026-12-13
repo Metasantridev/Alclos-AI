@@ -2,8 +2,9 @@
   "name": "alclos-ai",
   "version": "1.0.0",
   "description": "AI chat lokal di HP (Termux) — Qwen3.5 2B + llama.cpp web UI",
+  "main": "index.js",
   "scripts": {
-    "start": "bash ./start.sh"
+    "start": "node index.js"
   },
   "license": "MIT"
 }
